@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selaelo ❤️ My Valentine</title>
+<style>
+:root{
+  --pink:#ff6fb1;
+  --purple:#7b4cff;
+  --soft:#fff0f7;
+  --text:#3a0b2e;
+}
+
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background: radial-gradient(circle at top, #fff0f7, #ffe0ee 70%);
+  color: var(--text);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Header */
+header{text-align:center;padding:50px 16px;}
+header h1{font-size:clamp(28px,6vw,48px);color:var(--pink);}
+header p{max-width:700px;margin:16px auto;font-size:clamp(14px,3vw,18px);line-height:1.5;}
+
+/* Glassmorphism card */
+.card{
+  max-width:900px;
+  margin:20px auto;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding:30px;
+  border: 2px solid rgba(255,111,177,0.3);
+  box-shadow:0 20px 60px rgba(255,123,191,0.2);
+  transition: transform 0.3s ease;
+}
+.card:hover{transform:translateY(-4px);}
+.hidden{display:none;}
+
+/* Questions */
+.question{margin:25px 0;}
+.question h3{font-size:clamp(16px,4vw,22px);}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;}
+button{
+  border:none;
+  padding:12px 22px;
+  border-radius:999px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+.yes{background: linear-gradient(135deg, #ff7bbf, #9d4edd); color:white; box-shadow:0 0 20px rgba(255,123,191,.6);}
+.no{background:#ffd6e3; color:#8a2457; box-shadow:0 0 15px rgba(255,46,99,0.3);}
+
+/* Reaction emoji */
+.reaction{min-height:120px;font-size:70px;text-align:center;margin-top:12px;}
+
+/* Fingerprint */
+.fingerprint{
+  width:120px;
+  height:120px;
+  margin:30px auto;
+  border-radius:50%;
+  background: radial-gradient(circle, #ffe0ee, #ff6fb1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,111,177,.6);
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+.scanning{animation:scan 1s infinite;}
+@keyframes scan{0%{box-shadow:0 0 10px #ff6fb1;}50%{box-shadow:0 0 40px #7b4cff;}100%{box-shadow:0 0 10px #ff6fb1;}}
+
+/* Floating hearts & flowers */
+.floating span{
+  position:fixed;
+  font-size:20px;
+  animation: rise linear infinite;
+  opacity:.6;
+}
+@keyframes rise{
+  0%{transform:translateY(100vh) rotate(0deg); opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-20vh) rotate(360deg); opacity:0;}
+}
+
+/* Slideshow */
+.slideshow{display:none;text-align:center;margin-top:20px;}
+.slideshow img{
+  width:100%;
+  max-width:400px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:var(--pink);
+  pointer-events:none;
+  opacity:0.8;
+  border-radius:50%;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Selaelo 💗 Will You Be My Valentine?</h1>
+<p>Every click is a little heartbeat… answer from your heart 💕</p>
+</header>
+
+<!-- Questions -->
+<section class="card" id="questions">
+<div class="question">
+<h3>1) Do you feel loved when we’re together?</h3>
+<div class="actions">
+<button class="yes">Yes 💖</button>
+<button class="no">No 💔</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+<div class="question">
+<h3>2) Can I be your joy on dull days?</h3>
+<div class="actions">
+<button class="yes">Yes 🌸</button>
+<button class="no">No 💔</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+<div class="question">
+<h3>3) Do you think our bond is special?</h3>
+<div class="actions">
+<button class="yes">Yes ✨</button>
+<button class="no">No 💔</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+<div class="question">
+<h3>4) Would you let me make you smile every day?</h3>
+<div class="actions">
+<button class="yes">Yes 💐</button>
+<button class="no">No 💔</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+<div class="question">
+<h3>5) Can I always be your safe place?</h3>
+<div class="actions">
+<button class="yes">Yes 🧸</button>
+<button class="no">No 💔</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+<div class="question">
+<h3>6) Do you feel my heart choosing you?</h3>
+<div class="actions">
+<button class="yes">Yes 💞</button>
+<button class="no">No 💔</button>
+</div>
+<div class="reaction"></div>
+</div>
+
+<div class="question">
+<h3>7) Selaelo… will you be my Valentine? 🌹</h3>
+<div class="actions">
+<button class="yes" id="finalYes">YES 🥰</button>
+<button class="no">No 💔</button>
+</div>
+<div class="reaction"></div>
+</div>
+</section>
+
+<!-- Fingerprint Section -->
+<section class="card" id="fingerprintSection">
+  <h2 style="text-align:center;color:#ff6fb1;">
+    One Last Thing… 💍
+  </h2>
+  <p style="text-align:center;">Place your finger below to seal our playful future 😌</p>
+  <div id="fingerprint" class="fingerprint"><span>👆</span></div>
+  <p id="scanText" style="text-align:center;margin-top:10px;">Tap and hold</p>
+</section>
+
+<!-- Secret / Certificate -->
+<section class="card hidden" id="certificate">
+  <h2 style="text-align:center;">💖 Marriage Certificate 💖</h2>
+  <p style="text-align:center;font-size:18px;line-height:1.8;">
+    This certifies that<br><br>
+    <strong>Selaelo</strong> 💐<br>
+    and<br>
+    <strong>Tumisho</strong> ❤️<br><br>
+    have officially agreed <br>
+    to love, laugh, and choose each other daily,and never leave me or ignore me.<br><br>
+    Witnesses:<br>
+    <strong>Dineo</strong>, <strong>Fentse</strong>, <strong>Bohlale</strong>, <strong>Tshire</strong>, <strong>Mogau</strong> 💘
+  </p>
+  <p style="text-align:center;margin-top:20px;">Date: <span id="date"></span></p>
+  <p style="text-align:center;margin-top:20px;">
+    <button id="downloadBtn">💾 Download Certificate</button>
+  </p>
+</section>
+
+<!-- Slideshow -->
+<section class="card hidden" id="slideshowSection">
+  <h2 style="text-align:center;color:#ff6fb1;">Memories 🌸</h2>
+  <div class="slideshow" id="slideshow">
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+    <img src="photo3.jpg" alt="Memory 3">
+  </div>
+</section>
+
+<footer style="text-align:center;padding:24px;">Made with love ❤️</footer>
+
+<!-- Floating hearts & flowers -->
+<div class="floating" id="floating"></div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="love-song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// Floating hearts & flowers
+const floating = document.getElementById('floating');
+const symbols = ['💖','💗','💞','🌸','🌹','💐'];
+setInterval(()=>{
+  const s = document.createElement('span');
+  s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+  s.style.left = Math.random()*100+'vw';
+  s.style.animationDuration = (6+Math.random()*6)+'s';
+  floating.appendChild(s);
+  setTimeout(()=>s.remove(),12000);
+},500);
+
+// Questions interaction
+document.querySelectorAll('.question').forEach(q=>{
+  const yes = q.querySelector('.yes');
+  const no = q.querySelector('.no');
+  const reaction = q.querySelector('.reaction');
+
+  yes.addEventListener('click', ()=>{ reaction.innerHTML = '🧸💋'; });
+  no.addEventListener('mouseover', ()=>{
+    no.style.position='relative';
+    no.style.left = (Math.random()*120-60)+'px';
+  });
+  no.addEventListener('click', ()=>{ reaction.innerHTML = '🧸😢'; });
+});
+
+// Final Yes triggers fingerprint & certificate
+document.getElementById('finalYes').addEventListener('click', ()=>{
+  document.getElementById('fingerprintSection').scrollIntoView({behavior:'smooth'});
+});
+
+// Fingerprint scan
+const finger = document.getElementById('fingerprint');
+const text = document.getElementById('scanText');
+const cert = document.getElementById('certificate');
+const dateEl = document.getElementById('date');
+let timer;
+
+finger.addEventListener('mousedown', startScan);
+finger.addEventListener('touchstart', startScan);
+finger.addEventListener('mouseup', stopScan);
+finger.addEventListener('mouseleave', stopScan);
+finger.addEventListener('touchend', stopScan);
+
+function startScan(){
+  text.textContent = "Scanning fingerprint… 💕";
+  finger.classList.add('scanning');
+
+  timer = setTimeout(()=>{
+    cert.classList.remove('hidden');
+    dateEl.textContent = new Date().toDateString();
+    cert.scrollIntoView({behavior:'smooth'});
+    text.textContent = "Scan complete ✅";
+    launchConfetti();
+  },2000);
+}
+
+function stopScan(){
+  clearTimeout(timer);
+  finger.classList.remove('scanning');
+}
+
+// Download certificate
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+  html2canvas(cert).then(canvas=>{
+    const link = document.createElement('a');
+    link.download = 'Selaelo_Certificate.png';
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+});
+
+// Confetti
+function launchConfetti(){
+  for(let i=0;i<60;i++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background = ['#ff6fb1','#ff2e63','#7b4cff','#ffd6e3'][Math.floor(Math.random()*4)];
+    c.style.width = c.style.height = (5+Math.random()*10)+'px';
+    c.style.animationDuration = (2+Math.random()*2)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+// Optional: Slideshow after certificate
+const slides=document.querySelectorAll('#slideshow img');
+let index=0;
+document.getElementById('finalYes').addEventListener('click', ()=>{
+  document.getElementById('slideshowSection').classList.remove('hidden');
+  const slideshow=document.getElementById('slideshow');
+  slideshow.style.display='block';
+  slides.forEach((img,i)=>img.style.display=i===0?'block':'none');
+  setInterval(()=>{
+    slides[index].style.display='none';
+    index=(index+1)%slides.length;
+    slides[index].style.display='block';
+  },3000);
+});
+
+// Background music
+const music = document.getElementById('bgMusic');
+window.addEventListener('load', () => {
+  music.play().catch(()=>console.log("Autoplay blocked, tap to play music"));
+});
+document.body.addEventListener('click', ()=>{
+  if(music.paused){ music.play(); }
+  else { music.pause(); }
+});
+</script>
+
+</body>
+</html>
